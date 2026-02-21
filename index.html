@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Convertisseur Texte-Voix Naturelle avec VoiceRSS</title>
+    <title>Convertisseur Texte-Voix Naturelle - 3 Voix</title>
     <style>
         * {
             margin: 0;
@@ -192,45 +192,60 @@
         .voices-container {
             display: flex;
             flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 15px;
-            max-height: 400px;
-            overflow-y: auto;
-            padding: 10px;
-            border: 1px solid #eee;
-            border-radius: 10px;
+            gap: 20px;
+            margin-top: 20px;
+            justify-content: center;
         }
 
         .voice-option {
-            flex: 1 1 calc(33.333% - 15px);
+            flex: 1;
             min-width: 250px;
-            padding: 15px;
-            border: 2px solid #ddd;
-            border-radius: 10px;
+            max-width: 300px;
+            padding: 20px;
+            border: 3px solid #ddd;
+            border-radius: 15px;
             cursor: pointer;
             transition: all 0.3s;
+            text-align: center;
         }
 
         .voice-option:hover {
             border-color: #3498db;
             background-color: #f8f9fa;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
         }
 
         .voice-option.selected {
             border-color: #2ecc71;
             background-color: #e8f6f3;
+            border-width: 3px;
         }
 
         .voice-name {
             font-weight: bold;
             color: #2c3e50;
-            margin-bottom: 5px;
-            font-size: 0.95rem;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
         }
 
         .voice-lang {
             color: #7f8c8d;
-            font-size: 0.85rem;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .flag {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .voice-desc {
+            font-size: 0.9rem;
+            color: #34495e;
+            background-color: rgba(52, 152, 219, 0.1);
+            padding: 5px;
+            border-radius: 5px;
         }
 
         .buttons {
@@ -446,29 +461,14 @@
             font-size: 0.9rem;
         }
 
-        .refresh-voices {
-            background-color: #3498db;
-            color: white;
-            border: none;
-            padding: 8px 15px;
+        .voice-note {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f0f8ff;
             border-radius: 5px;
-            cursor: pointer;
-            margin-left: 10px;
-            font-size: 0.9rem;
-        }
-
-        .refresh-voices:hover {
-            background-color: #2980b9;
-        }
-
-        .voice-count {
-            display: inline-block;
-            background-color: #3498db;
-            color: white;
-            padding: 3px 10px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            margin-left: 10px;
         }
 
         @media (max-width: 768px) {
@@ -498,7 +498,7 @@
     <div class="container">
         <header>
             <h1>Convertisseur Texte-Voix Naturelle</h1>
-            <p class="subtitle">Transformez votre texte en parole naturelle avec téléchargement MP3 et support VoiceRSS</p>
+            <p class="subtitle">3 voix premium : Français, Anglais US, Espagnol</p>
         </header>
 
         <section class="apikey-section">
@@ -516,7 +516,7 @@
                     </div>
                 </div>
                 <p class="api-note">
-                    <strong>✅ Votre clé API est déjà configurée !</strong> La version gratuite offre 350 requêtes par jour avec une limite de 100kb par requête.
+                    <strong>✅ Votre clé API est déjà configurée !</strong> La version gratuite offre 350 requêtes par jour.
                     Obtenez une nouvelle clé sur <a href="https://www.voicerss.org/" target="_blank">VoiceRSS.org</a> si nécessaire.
                 </p>
             </div>
@@ -524,18 +524,18 @@
 
         <section class="input-section">
             <h2>Texte à convertir</h2>
-            <textarea id="textInput" placeholder="Écrivez ou collez votre texte ici...">Bonjour ! Je suis votre assistant vocal. Je peux lire votre texte avec une voix naturelle, en respectant parfaitement la ponctuation : les virgules, les points, les points d'interrogation et d'exclamation.
+            <textarea id="textInput" placeholder="Écrivez ou collez votre texte ici...">Bonjour ! Je suis votre assistant vocal. Je parle français, anglais et espagnol.
 
-Cette technologie utilise l'API de synthèse vocale de votre navigateur ou VoiceRSS. Vous pouvez ajuster la vitesse, le volume et choisir parmi différentes voix disponibles.
+Hello! I am your voice assistant. I speak French, English and Spanish.
 
-Avec VoiceRSS, vous pouvez également télécharger le fichier audio en MP3 pour l'utiliser hors ligne.</textarea>
+¡Hola! Soy tu asistente de voz. Hablo francés, inglés y español.</textarea>
             <div class="stats">
                 <span id="charCount">0 caractères</span>
                 <span id="wordCount">0 mots</span>
                 <span id="sentenceCount">0 phrases</span>
                 <span id="audioSize">0 KB</span>
             </div>
-            <p class="example-text" id="loadExample">Charger un exemple de texte avec ponctuation</p>
+            <p class="example-text" id="loadExample">Charger un exemple de texte multilingue</p>
         </section>
 
         <section class="controls-section">
@@ -566,14 +566,13 @@ Avec VoiceRSS, vous pouvez également télécharger le fichier audio en MP3 pour
         </section>
 
         <section class="voices-section">
-            <h2>
-                Sélectionnez une voix
-                <span class="voice-count" id="voiceCount">0 voix</span>
-                <button class="refresh-voices" id="refreshVoices">⟳ Actualiser</button>
-            </h2>
-            <p id="voicesLoading">Chargement des voix disponibles...</p>
+            <h2>Sélectionnez une voix</h2>
+            <p id="voicesLoading">Recherche des voix disponibles...</p>
             <div class="voices-container" id="voicesContainer">
-                <!-- Les options de voix seront ajoutées dynamiquement -->
+                <!-- Les 3 voix seront ajoutées dynamiquement -->
+            </div>
+            <div class="voice-note" id="voiceNote">
+                💡 Les voix disponibles dépendent de votre navigateur et système d'exploitation
             </div>
         </section>
 
@@ -607,19 +606,17 @@ Avec VoiceRSS, vous pouvez également télécharger le fichier audio en MP3 pour
         <div class="instructions">
             <h3>Instructions d'utilisation</h3>
             <ul>
-                <li><strong>Étape 1 :</strong> Choisissez entre le moteur navigateur (gratuit) ou VoiceRSS (nécessite une clé API)</li>
-                <li><strong>Étape 2 :</strong> Saisissez ou collez votre texte dans la zone de texte</li>
-                <li><strong>Étape 3 :</strong> Ajustez les paramètres (vitesse, ton, volume) selon vos préférences</li>
-                <li><strong>Étape 4 :</strong> Sélectionnez une voix parmi celles disponibles</li>
-                <li><strong>Étape 5 :</strong> Cliquez sur "Lire le texte" pour démarrer la synthèse vocale</li>
-                <li><strong>Étape 6 :</strong> Avec VoiceRSS, utilisez "Télécharger MP3" pour sauvegarder</li>
-                <li><strong>Note :</strong> VoiceRSS permet le téléchargement mais nécessite une clé API gratuite (déjà configurée)</li>
+                <li><strong>Voix Française (France)</strong> - Pour lire du français</li>
+                <li><strong>Voix Anglaise (USA)</strong> - Pour lire de l'anglais américain</li>
+                <li><strong>Voix Espagnole (Espagne)</strong> - Pour lire de l'espagnol</li>
+                <li>Ajustez la vitesse, le ton et le volume selon vos préférences</li>
+                <li>Avec VoiceRSS, vous pouvez télécharger l'audio en MP3</li>
             </ul>
         </div>
     </div>
 
     <footer>
-        <p>Outil de synthèse vocale avec support VoiceRSS - Compatible avec les navigateurs modernes</p>
+        <p>Outil de synthèse vocale - 3 voix : Français France, Anglais USA, Espagnol Espagne</p>
     </footer>
 
     <script>
@@ -637,8 +634,7 @@ Avec VoiceRSS, vous pouvez également télécharger le fichier audio en MP3 pour
         const volumeValue = document.getElementById('volumeValue');
         const voicesContainer = document.getElementById('voicesContainer');
         const voicesLoading = document.getElementById('voicesLoading');
-        const voiceCount = document.getElementById('voiceCount');
-        const refreshVoices = document.getElementById('refreshVoices');
+        const voiceNote = document.getElementById('voiceNote');
         const playBtn = document.getElementById('playBtn');
         const pauseBtn = document.getElementById('pauseBtn');
         const resumeBtn = document.getElementById('resumeBtn');
@@ -662,8 +658,15 @@ Avec VoiceRSS, vous pouvez également télécharger le fichier audio en MP3 pour
         let currentUtterance = null;
         let audioBlob = null;
         let audioUrl = null;
-        let currentEngine = 'browser'; // 'browser' ou 'voicerss'
+        let currentEngine = 'browser';
         let audioElement = null;
+
+        // Configuration des 3 voix recherchées
+        const TARGET_VOICES = [
+            { lang: 'fr-FR', country: 'France', flag: '🇫🇷', name: 'Français (France)' },
+            { lang: 'en-US', country: 'USA', flag: '🇺🇸', name: 'English (USA)' },
+            { lang: 'es-ES', country: 'Espagne', flag: '🇪🇸', name: 'Español (España)' }
+        ];
 
         // Configuration des moteurs
         engineBrowser.addEventListener('click', () => {
@@ -675,6 +678,7 @@ Avec VoiceRSS, vous pouvez également télécharger le fichier audio en MP3 pour
             status.textContent = 'Moteur navigateur activé';
             status.className = 'status ready';
             clearApiMessage();
+            findTargetVoices(); // Rechercher les voix cibles
         });
 
         engineVoiceRSS.addEventListener('click', () => {
@@ -706,12 +710,8 @@ Avec VoiceRSS, vous pouvez également télécharger le fichier audio en MP3 pour
             const text = textInput.value;
             const charCountValue = text.length;
             const wordCountValue = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
-            
-            // Compter les phrases (séparées par . ! ?)
             const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0);
             const sentenceCountValue = sentences.length;
-            
-            // Estimation de la taille audio (approximative)
             const estimatedAudioSize = Math.round(charCountValue * 0.05);
             
             charCount.textContent = `${charCountValue} caractères`;
@@ -733,108 +733,151 @@ Avec VoiceRSS, vous pouvez également télécharger le fichier audio en MP3 pour
             volumeValue.textContent = volumeSlider.value;
         });
 
-        // Charger TOUTES les voix disponibles pour le navigateur
-        function loadVoices() {
+        // Rechercher les 3 voix cibles
+        function findTargetVoices() {
             voicesLoading.style.display = 'block';
-            voicesContainer.innerHTML = '<p style="text-align:center; color:#666;">Chargement des voix...</p>';
+            voicesContainer.innerHTML = '';
             
-            // Récupérer toutes les voix disponibles
             voices = synth.getVoices();
             
             if (voices.length === 0) {
-                voicesContainer.innerHTML = '<p style="color:#e74c3c;">⚠️ Aucune voix disponible. Vérifiez que votre navigateur supporte la synthèse vocale.</p>';
-                voiceCount.textContent = '0 voix';
+                voicesContainer.innerHTML = '<p style="color:#e74c3c; text-align:center;">⚠️ Aucune voix disponible. Veuillez réessayer.</p>';
                 voicesLoading.style.display = 'none';
                 return;
             }
+
+            // Chercher les voix correspondant aux cibles
+            let foundVoices = [];
             
-            // Afficher TOUTES les voix sans filtre
-            displayAllVoices(voices);
+            TARGET_VOICES.forEach(target => {
+                // Chercher une voix qui correspond exactement à la langue cible
+                const matchingVoice = voices.find(voice => 
+                    voice.lang === target.lang || 
+                    voice.lang.startsWith(target.lang) ||
+                    (target.lang === 'fr-FR' && voice.lang.startsWith('fr')) ||
+                    (target.lang === 'en-US' && voice.lang.startsWith('en')) ||
+                    (target.lang === 'es-ES' && voice.lang.startsWith('es'))
+                );
+                
+                if (matchingVoice) {
+                    foundVoices.push({
+                        voice: matchingVoice,
+                        target: target
+                    });
+                }
+            });
+
+            // Si on n'a pas trouvé les 3 voix, essayer avec d'autres correspondances
+            if (foundVoices.length < 3) {
+                // Chercher d'autres voix françaises, anglaises, espagnoles
+                const frenchVoices = voices.filter(v => v.lang.startsWith('fr'));
+                const englishVoices = voices.filter(v => v.lang.startsWith('en'));
+                const spanishVoices = voices.filter(v => v.lang.startsWith('es'));
+                
+                if (frenchVoices.length > 0 && !foundVoices.some(f => f.voice.lang.startsWith('fr'))) {
+                    foundVoices.push({
+                        voice: frenchVoices[0],
+                        target: { lang: 'fr', flag: '🇫🇷', name: 'Français', country: 'France' }
+                    });
+                }
+                
+                if (englishVoices.length > 0 && !foundVoices.some(f => f.voice.lang.startsWith('en'))) {
+                    foundVoices.push({
+                        voice: englishVoices[0],
+                        target: { lang: 'en', flag: '🇺🇸', name: 'English', country: 'USA' }
+                    });
+                }
+                
+                if (spanishVoices.length > 0 && !foundVoices.some(f => f.voice.lang.startsWith('es'))) {
+                    foundVoices.push({
+                        voice: spanishVoices[0],
+                        target: { lang: 'es', flag: '🇪🇸', name: 'Español', country: 'Espagne' }
+                    });
+                }
+            }
+
+            displayTargetVoices(foundVoices);
         }
 
-        // Fonction pour afficher toutes les voix
-        function displayAllVoices(voicesArray) {
+        // Afficher les 3 voix trouvées
+        function displayTargetVoices(foundVoices) {
             voicesContainer.innerHTML = '';
             
-            // Trier les voix par langue puis par nom
-            const sortedVoices = [...voicesArray].sort((a, b) => {
-                if (a.lang < b.lang) return -1;
-                if (a.lang > b.lang) return 1;
-                if (a.name < b.name) return -1;
-                if (a.name > b.name) return 1;
-                return 0;
-            });
-            
-            // Mettre à jour le compteur
-            voiceCount.textContent = `${sortedVoices.length} voix`;
-            
-            // Créer les éléments pour chaque voix
-            sortedVoices.forEach((voice, index) => {
+            if (foundVoices.length === 0) {
+                voiceNote.innerHTML = '⚠️ Aucune des 3 voix recherchées n\'est disponible sur votre navigateur.';
+                voicesLoading.style.display = 'none';
+                return;
+            }
+
+            foundVoices.forEach((item, index) => {
+                const voice = item.voice;
+                const target = item.target;
+                
                 const voiceOption = document.createElement('div');
                 voiceOption.className = 'voice-option';
                 
-                // Sélectionner la première voix par défaut
                 if (index === 0) {
                     voiceOption.classList.add('selected');
                     selectedVoice = voice;
                 }
                 
-                // Ajouter un indicateur pour la voix par défaut
-                const isDefault = voice.default ? ' (Défaut)' : '';
+                // Déterminer le drapeau et le texte
+                let flag = target.flag || '🌐';
+                let displayName = target.name || voice.name;
+                let displayLang = target.country || voice.lang;
                 
                 voiceOption.innerHTML = `
-                    <div class="voice-name">${voice.name}${isDefault}</div>
-                    <div class="voice-lang">${voice.lang} - ${voice.localService ? 'Locale' : 'Réseau'} ${voice.default ? '⭐' : ''}</div>
+                    <div class="flag">${flag}</div>
+                    <div class="voice-name">${displayName}</div>
+                    <div class="voice-lang">${voice.lang}</div>
+                    <div class="voice-desc">${voice.name}</div>
                 `;
                 
                 voiceOption.addEventListener('click', () => {
-                    document.querySelectorAll('.voice-option').forEach(option => {
-                        option.classList.remove('selected');
+                    document.querySelectorAll('.voice-option').forEach(opt => {
+                        opt.classList.remove('selected');
                     });
-                    
                     voiceOption.classList.add('selected');
                     selectedVoice = voice;
                 });
                 
                 voicesContainer.appendChild(voiceOption);
             });
+
+            // Mettre à jour le message
+            if (foundVoices.length === 3) {
+                voiceNote.innerHTML = '✅ Les 3 voix sont disponibles ! Sélectionnez celle que vous voulez utiliser.';
+            } else {
+                voiceNote.innerHTML = `⚠️ ${foundVoices.length} voix sur 3 sont disponibles sur votre navigateur.`;
+            }
             
             voicesLoading.style.display = 'none';
         }
 
-        // Initialiser les voix avec gestion multi-navigateurs
-        function initializeVoices() {
-            // Pour Chrome, Firefox, Edge, etc.
+        // Initialiser la recherche des voix
+        function initializeVoiceSearch() {
             if (synth.onvoiceschanged !== undefined) {
                 synth.onvoiceschanged = () => {
-                    loadVoices();
+                    findTargetVoices();
                 };
             }
             
-            // Charger immédiatement
+            // Première recherche immédiate
             setTimeout(() => {
-                loadVoices();
+                findTargetVoices();
             }, 100);
             
-            // Double chargement après un délai pour certains navigateurs
+            // Deuxième recherche après un délai
             setTimeout(() => {
-                const newVoices = synth.getVoices();
-                if (newVoices.length > voices.length) {
-                    loadVoices();
-                }
+                findTargetVoices();
             }, 500);
         }
-
-        // Bouton d'actualisation manuelle
-        refreshVoices.addEventListener('click', () => {
-            loadVoices();
-        });
 
         // Mettre à jour les stats du texte
         textInput.addEventListener('input', updateTextStats);
         updateTextStats();
 
-        // Utiliser VoiceRSS pour la synthèse vocale
+        // VoiceRSS
         async function speakWithVoiceRSS() {
             const text = textInput.value.trim();
             const apiKey = apiKeyInput.value.trim();
@@ -850,12 +893,12 @@ Avec VoiceRSS, vous pouvez également télécharger le fichier audio en MP3 pour
             }
             
             if (text.length > 5000) {
-                showApiMessage('Le texte est trop long pour VoiceRSS gratuit (limite: 5000 caractères). Réduisez le texte.');
+                showApiMessage('Le texte est trop long pour VoiceRSS gratuit (limite: 5000 caractères).');
                 return;
             }
             
             playBtn.disabled = true;
-            status.textContent = 'Génération de l\'audio en cours...';
+            status.textContent = 'Génération de l\'audio...';
             status.className = 'status processing';
             clearApiMessage();
             
@@ -887,7 +930,7 @@ Avec VoiceRSS, vous pouvez également télécharger le fichier audio en MP3 pour
                 const audioData = await response.blob();
                 
                 if (!audioData || audioData.size === 0) {
-                    throw new Error('Réponse audio vide de VoiceRSS');
+                    throw new Error('Réponse audio vide');
                 }
                 
                 audioBlob = audioData;
@@ -923,20 +966,18 @@ Avec VoiceRSS, vous pouvez également télécharger le fichier audio en MP3 pour
                     isPlaying = false;
                     isPaused = false;
                     updateButtons();
-                    status.textContent = 'Lecture terminée - Prêt à télécharger';
+                    status.textContent = 'Lecture terminée';
                     status.className = 'status ready';
-                    showApiMessage('Audio généré avec succès ! Cliquez sur "Télécharger MP3" pour enregistrer.', 'success');
+                    showApiMessage('Audio généré ! Cliquez sur "Télécharger MP3"', 'success');
                 };
                 
-                audioElement.onerror = (error) => {
-                    console.error('Erreur audio:', error);
+                audioElement.onerror = () => {
                     isPlaying = false;
                     isPaused = false;
                     updateButtons();
-                    status.textContent = 'Erreur lors de la lecture audio';
+                    status.textContent = 'Erreur de lecture';
                     status.className = 'status stopped';
                     playBtn.disabled = false;
-                    showApiMessage('Erreur lors de la lecture audio.');
                 };
                 
                 downloadBtn.disabled = false;
@@ -945,30 +986,24 @@ Avec VoiceRSS, vous pouvez également télécharger le fichier audio en MP3 pour
                 
             } catch (error) {
                 console.error('Erreur VoiceRSS:', error);
-                
-                if (error.message.includes('VoiceRSS:')) {
-                    showApiMessage(`Erreur VoiceRSS: ${error.message.replace('VoiceRSS: ', '')}`);
-                } else {
-                    showApiMessage(`Erreur: ${error.message}`);
-                }
-                
-                status.textContent = 'Erreur lors de la génération audio';
+                showApiMessage(`Erreur: ${error.message}`);
+                status.textContent = 'Erreur de génération';
                 status.className = 'status stopped';
                 playBtn.disabled = false;
                 downloadBtn.disabled = true;
             }
         }
 
-        // Utiliser la synthèse vocale du navigateur
+        // Synthèse navigateur
         function speakWithBrowser() {
             const text = textInput.value.trim();
             if (text === '') {
-                showApiMessage('Veuillez saisir du texte à lire.');
+                showApiMessage('Veuillez saisir du texte.');
                 return;
             }
             
             if (!selectedVoice) {
-                showApiMessage('Aucune voix sélectionnée. Veuillez choisir une voix.');
+                showApiMessage('Sélectionnez une voix.');
                 return;
             }
             
@@ -980,7 +1015,6 @@ Avec VoiceRSS, vous pouvez également télécharger le fichier audio en MP3 pour
             clearApiMessage();
             
             currentUtterance = new SpeechSynthesisUtterance(text);
-            
             currentUtterance.voice = selectedVoice;
             currentUtterance.rate = parseFloat(rateSlider.value);
             currentUtterance.pitch = parseFloat(pitchSlider.value);
@@ -1002,14 +1036,12 @@ Avec VoiceRSS, vous pouvez également télécharger le fichier audio en MP3 pour
                 status.className = 'status ready';
             };
             
-            currentUtterance.onerror = (event) => {
-                console.error('Erreur de synthèse vocale:', event);
+            currentUtterance.onerror = () => {
                 isPlaying = false;
                 isPaused = false;
                 updateButtons();
-                status.textContent = 'Erreur lors de la lecture';
+                status.textContent = 'Erreur de lecture';
                 status.className = 'status stopped';
-                showApiMessage('Erreur lors de la synthèse vocale du navigateur.');
             };
             
             currentUtterance.onpause = () => {
@@ -1029,11 +1061,9 @@ Avec VoiceRSS, vous pouvez également télécharger le fichier audio en MP3 pour
             synth.speak(currentUtterance);
         }
 
-        // Gérer la lecture du texte
+        // Gestionnaires d'événements
         playBtn.addEventListener('click', () => {
-            if (isPlaying && !isPaused) {
-                return;
-            }
+            if (isPlaying && !isPaused) return;
             
             if (currentEngine === 'voicerss') {
                 speakWithVoiceRSS();
@@ -1042,7 +1072,6 @@ Avec VoiceRSS, vous pouvez également télécharger le fichier audio en MP3 pour
             }
         });
 
-        // Gérer la pause
         pauseBtn.addEventListener('click', () => {
             if (currentEngine === 'voicerss') {
                 if (audioElement && isPlaying && !isPaused) {
@@ -1063,7 +1092,6 @@ Avec VoiceRSS, vous pouvez également télécharger le fichier audio en MP3 pour
             }
         });
 
-        // Gérer la reprise
         resumeBtn.addEventListener('click', () => {
             if (currentEngine === 'voicerss') {
                 if (audioElement && isPlaying && isPaused) {
@@ -1084,74 +1112,44 @@ Avec VoiceRSS, vous pouvez également télécharger le fichier audio en MP3 pour
             }
         });
 
-        // Gérer l'arrêt
         stopBtn.addEventListener('click', () => {
             if (currentEngine === 'voicerss') {
                 if (audioElement) {
                     audioElement.pause();
                     audioElement.currentTime = 0;
                 }
-                isPlaying = false;
-                isPaused = false;
-                updateButtons();
-                status.textContent = 'Lecture arrêtée';
-                status.className = 'status stopped';
             } else {
                 synth.cancel();
-                isPlaying = false;
-                isPaused = false;
-                updateButtons();
-                status.textContent = 'Lecture arrêtée';
-                status.className = 'status stopped';
             }
+            isPlaying = false;
+            isPaused = false;
+            updateButtons();
+            status.textContent = 'Lecture arrêtée';
+            status.className = 'status stopped';
         });
 
-        // Gérer le téléchargement
         downloadBtn.addEventListener('click', function() {
             if (!audioBlob) {
-                showApiMessage('Aucun fichier audio à télécharger. Veuillez d\'abord générer l\'audio avec VoiceRSS.');
+                showApiMessage('Générez d\'abord l\'audio avec VoiceRSS.');
                 return;
             }
             
-            // Créer un nom de fichier basé sur le contenu
-            const text = textInput.value.trim();
-            let fileName = 'audio_generé.mp3';
+            const fileName = `audio_${Date.now()}.mp3`;
+            let downloadUrl = audioUrl || URL.createObjectURL(audioBlob);
             
-            if (text.length > 0) {
-                // Prendre les premiers 20 caractères pour le nom de fichier
-                const safeName = text.substring(0, 20)
-                    .replace(/[^a-zA-Z0-9\u00C0-\u017F\s]/g, '')
-                    .replace(/\s+/g, '_');
-                fileName = `audio_${safeName}_${Date.now()}.mp3`;
-            } else {
-                fileName = `audio_${Date.now()}.mp3`;
-            }
-            
-            // S'assurer que l'URL est valide
-            let downloadUrl = audioUrl;
-            if (!downloadUrl) {
-                downloadUrl = URL.createObjectURL(audioBlob);
-            }
-            
-            // Créer un lien de téléchargement
             const downloadLink = document.createElement('a');
             downloadLink.href = downloadUrl;
             downloadLink.download = fileName;
-            
-            // Ajouter au DOM, cliquer, et retirer
             document.body.appendChild(downloadLink);
             downloadLink.click();
             
-            // Nettoyer après un court délai
             setTimeout(() => {
                 document.body.removeChild(downloadLink);
-                // Ne pas révoquer l'URL ici - elle est utilisée pour la lecture
             }, 100);
             
-            showApiMessage(`Téléchargement démarré: ${fileName}`, 'success');
+            showApiMessage(`Téléchargement: ${fileName}`, 'success');
         });
 
-        // Gérer la réinitialisation
         resetBtn.addEventListener('click', () => {
             if (currentEngine === 'voicerss') {
                 if (audioElement) {
@@ -1181,18 +1179,14 @@ Avec VoiceRSS, vous pouvez également télécharger le fichier audio en MP3 pour
             textInput.value = '';
             updateTextStats();
             
-            // Recharger les voix
-            loadVoices();
-            
+            findTargetVoices();
             downloadBtn.disabled = true;
-            
             updateButtons();
-            status.textContent = 'Prêt à convertir le texte en voix';
+            status.textContent = 'Prêt';
             status.className = 'status ready';
             clearApiMessage();
         });
 
-        // Mettre à jour l'état des boutons
         function updateButtons() {
             const isVoiceRSS = currentEngine === 'voicerss';
             
@@ -1200,51 +1194,38 @@ Avec VoiceRSS, vous pouvez également télécharger le fichier audio en MP3 pour
             pauseBtn.disabled = !isPlaying || isPaused;
             resumeBtn.disabled = !isPlaying || !isPaused;
             stopBtn.disabled = !isPlaying;
-            
-            if (isVoiceRSS) {
-                downloadBtn.disabled = !audioBlob || isPlaying;
-            } else {
-                downloadBtn.disabled = true;
-            }
+            downloadBtn.disabled = !isVoiceRSS || !audioBlob || isPlaying;
         }
 
-        // Charger un exemple de texte
         loadExample.addEventListener('click', () => {
-            textInput.value = `La synthèse vocale, ou text-to-speech (TTS), est une technologie qui convertit le texte en parole artificielle.
+            textInput.value = `Bonjour ! Je suis votre assistant vocal. Je parle français, anglais et espagnol.
 
-Cette technologie est utilisée dans de nombreux domaines : assistance aux personnes malvoyantes, navigation GPS, assistants vocaux, et bien plus encore.
+Hello! I am your voice assistant. I speak French, English and Spanish.
 
-Le respect de la ponctuation est essentiel pour une lecture naturelle. Par exemple, une virgule introduit une courte pause, un point une pause plus longue, et un point d'interrogation modifie l'intonation de la voix.
-
-Avec VoiceRSS, vous pouvez générer un fichier audio de haute qualité et le télécharger au format MP3 pour une utilisation hors ligne.
-
-Essayez avec votre propre texte maintenant !`;
+¡Hola! Soy tu asistente de voz. Hablo francés, inglés y español.`;
             updateTextStats();
             clearApiMessage();
         });
 
-        // Mettre à jour l'état des boutons quand la clé API change
         apiKeyInput.addEventListener('input', updateButtons);
 
         // Initialisation
         window.addEventListener('load', () => {
-            initializeVoices();
+            initializeVoiceSearch();
             
             if (apiKeyInput.value.trim()) {
-                showApiMessage('✅ Clé API VoiceRSS détectée. Vous pouvez utiliser VoiceRSS.', 'success');
+                showApiMessage('✅ Clé API VoiceRSS détectée', 'success');
             }
             
             updateButtons();
         });
 
-        // Recharger les voix quand la page devient visible (pour les changements de paramètres)
         document.addEventListener('visibilitychange', () => {
             if (!document.hidden) {
-                loadVoices();
+                findTargetVoices();
             }
         });
 
-        // Initialiser l'état des boutons
         updateButtons();
     </script>
 </body>
